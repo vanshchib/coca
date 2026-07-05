@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olipop | A New Kind of Soda</title>
+  <meta name="description" content="A modern functional soda brand inspired by classic flavors, made with better ingredients." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="loader-logo">OLIPOP</div>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="progress-text" class="progress-text">0%</div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">OLIPOP</div>
+    <div class="nav-links">
+      <a href="#product">Product</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#nutrition">Nutrition</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Dark/Light toggle can go here if fully implemented later, but sticking to Dark mode only per prompt "Website Mode: Dark mode only", wait, prompt says "Website Mode: Dark mode only" but also "Mode Toggle: Dark Mode / Light Mode". I will implement a toggle. -->
+      <button id="theme-toggle" class="theme-toggle">
+        <span class="icon">☀️</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Scroll-driven) -->
+  <header id="hero" class="hero">
+    <!-- Canvas for Image Sequence -->
+    <canvas id="hero-canvas"></canvas>
+    <!-- Overlay for color tinting variants if needed -->
+    <div id="hero-overlay" class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="brand-logo-small">OLIPOP</div>
+        <div class="text-content">
+          <h1 id="drink-name" class="fade-element">CHERRY SODA</h1>
+          <h2 id="drink-subtitle" class="fade-element">A MODERN TAKE ON A CLASSIC SODA</h2>
+          <p id="drink-desc" class="fade-element">With the perfect balance of sweet and tart nostalgia.</p>
+          <div class="cta-group">
+            <a href="#shop" class="btn btn-outline">Learn More</a>
+            <a href="#shop" class="btn btn-solid" id="buy-btn">Buy Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <!-- Kept clean and empty per requirements -->
+      </div>
+
+      <div class="hero-right">
+        <div class="variant-nav">
+          <div class="variant-index fade-element" id="variant-index">01</div>
+          <div class="nav-strip">
+            <button id="prev-btn" class="nav-btn" aria-label="Previous Flavor">▲</button>
+            <div class="divider"></div>
+            <button id="next-btn" class="nav-btn" aria-label="Next Flavor">▼</button>
+          </div>
+          <div class="loading-indicator" id="nav-loader"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="mouse">
+        <div class="wheel"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Product / About -->
+    <section id="product" class="section product-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>A New Kind of Soda</h2>
+          <p class="subtitle">Delicious taste, healthy ingredients.</p>
+        </div>
+        <div class="grid-2-col">
+          <div class="text-block">
+            <p>Olipop is a modern functional soda brand inspired by classic flavors. We've spent years crafting a beverage that not only tastes like the sodas you grew up with, but also supports digestive health.</p>
+            <p>Made with botanicals, plant fiber, and prebiotics, it's the soda you can feel good about drinking.</p>
+          </div>
+          <div class="image-block placeholder-img">
+            <!-- In a real scenario, an image of the can/product would go here -->
+            <div class="mockup-can">Product Shot</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Ingredients & Benefits -->
+    <section id="ingredients" class="section ingredients-section alternate-bg">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2>Better Ingredients</h2>
+          <p class="subtitle">What's inside matters.</p>
+        </div>
+        <div class="ingredients-grid">
+          <div class="ingredient-card">
+            <div class="icon">🌿</div>
+            <h3>Plant Fiber</h3>
+            <p>Supports a healthy microbiome and digestive system.</p>
+          </div>
+          <div class="ingredient-card">
+            <div class="icon">🌸</div>
+            <h3>Prebiotics</h3>
+            <p>Nourishes the good bacteria in your gut.</p>
+          </div>
+          <div class="ingredient-card">
+            <div class="icon">🍋</div>
+            <h3>Botanicals</h3>
+            <p>Carefully selected extracts for maximum flavor and functional benefits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Nutrition Facts -->
+    <section id="nutrition" class="section nutrition-section">
+      <div class="container flex-center">
+        <div class="nutrition-label">
+          <div class="label-header">
+            <h2>Nutrition Facts</h2>
+            <p>1 serving per container</p>
+            <div class="serving-size">Serving size <span>1 Can (355mL)</span></div>
+          </div>
+          <div class="amount-per-serving">
+            <p>Amount per serving</p>
+            <div class="calories">
+              <span>Calories</span>
+              <span>35</span>
+            </div>
+          </div>
+          <div class="daily-value">
+            <p class="text-right"><strong>% Daily Value*</strong></p>
+            <div class="nutrient-row">
+              <span><strong>Total Fat</strong> 0g</span>
+              <span><strong>0%</strong></span>
+            </div>
+            <div class="nutrient-row">
+              <span><strong>Sodium</strong> 25mg</span>
+              <span><strong>1%</strong></span>
+            </div>
+            <div class="nutrient-row">
+              <span><strong>Total Carbohydrate</strong> 16g</span>
+              <span><strong>6%</strong></span>
+            </div>
+            <div class="nutrient-row sub-row">
+              <span>Dietary Fiber 9g</span>
+              <span><strong>32%</strong></span>
+            </div>
+            <div class="nutrient-row sub-row">
+              <span>Total Sugars 2g</span>
+            </div>
+            <div class="nutrient-row sub-row indent">
+              <span>Includes 2g Added Sugars</span>
+              <span><strong>4%</strong></span>
+            </div>
+            <div class="nutrient-row">
+              <span><strong>Protein</strong> 0g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Reviews / Social Proof -->
+    <section id="reviews" class="section reviews-section alternate-bg">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2>Loved by Thousands</h2>
+        </div>
+        <div class="reviews-carousel">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"I can't believe this is actually good for me. The Cherry flavor tastes exactly like my childhood favorites without the sugar crash."</p>
+            <p class="reviewer">- Sarah M.</p>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Finally a soda I can drink every day. Grape is out of this world!"</p>
+            <p class="reviewer">- James T.</p>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"The Lemon Ginger is so crisp and refreshing. It's my go-to afternoon pick-me-up."</p>
+            <p class="reviewer">- Emily R.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header">What makes Olipop different? <span class="icon">+</span></button>
+            <div class="accordion-content">
+              <p>Olipop contains 9g of dietary fiber and 2-5g of sugar per can, compared to 39g+ of sugar and 0g of fiber in traditional sodas. We also include prebiotics and botanicals to support digestive health.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Does it need to be refrigerated? <span class="icon">+</span></button>
+            <div class="accordion-content">
+              <p>Olipop is shelf-stable but we highly recommend drinking it chilled for the best flavor experience.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">Are your ingredients organic? <span class="icon">+</span></button>
+            <div class="accordion-content">
+              <p>We source the highest quality ingredients, many of which are organic. We prioritize non-GMO and clean ingredients above all.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final Call-to-Action -->
+    <section id="contact" class="section cta-section text-center">
+      <div class="container">
+        <h2>Ready to Taste the Future of Soda?</h2>
+        <p>Stock up on your favorite flavors today.</p>
+        <br/>
+        <a href="#shop" class="btn btn-solid btn-large" style="background: var(--theme-color); color: var(--bg-color);">Shop All Flavors</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">OLIPOP</div>
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="social-icons">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+    <div class="copyright text-center">
+      &copy; 2026 Olipop Inc. All rights reserved.
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
